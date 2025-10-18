@@ -1,0 +1,34 @@
+group 'io.github.edufolly.flutterbluetoothserial'
+version '1.0-SNAPSHOT'
+
+apply plugin: 'com.android.library'
+
+android {
+    // 👇 Usa el MISMO package que está en android/src/main/AndroidManifest.xml del plugin
+    namespace "io.github.edufolly.flutterbluetoothserial"
+
+    // Sube el compile SDK para que sea compatible con tu app/AGP actual
+    compileSdkVersion 35
+
+    defaultConfig {
+        // El minSdk del lib puede ser menor o igual al de tu app (tu app usa 26)
+        minSdkVersion 19
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // Alinea con tu proyecto (Java 17). Si te da algún warning, puedes bajar a 1.8.
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Repositorios modernos (jcenter está deprecado)
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+}
